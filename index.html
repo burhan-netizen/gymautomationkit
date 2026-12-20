@@ -25,7 +25,9 @@ a{color:inherit}
 .lbl{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--slate)}
 .dark .lbl{color:var(--soft)}
 .mk{background:linear-gradient(var(--amber),var(--amber)) no-repeat 0 55%/100% 100%;padding:.02em .16em;margin:0 -.04em;border-radius:.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:var(--ink)}
-h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.18}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.18;isolation:isolate}
+.mk{position:relative;z-index:-1}
+.hero h1{line-height:1.22}
 h1{font-size:clamp(44px,7.4vw,92px);font-weight:800}
 h2{font-size:clamp(32px,4.8vw,56px);font-weight:800}
 h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
@@ -157,7 +159,7 @@ footer .sup a{color:var(--paper);text-decoration:none;font-weight:600}
 @keyframes fl2{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(5deg) translateY(12px)}}
 .chip.c1{animation:bob 4s ease-in-out infinite}.chip.c2{animation:bob 4.6s ease-in-out .8s infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.hero h1 .ln{display:block}.hero h1 .ln>span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .ln{display:block}.hero h1 .ln>span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}
 .hero h1 .ln:nth-child(2)>span{animation-delay:.15s}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 .marq{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:16px 0;border-top:1px solid var(--hd)}
