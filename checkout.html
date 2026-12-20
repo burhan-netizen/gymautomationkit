@@ -93,10 +93,10 @@ a.back{color:var(--slate);font-size:14px;text-decoration:none}
       <div class="item"><span><b>Bonus:</b> 100 Gyms lead tracker</span><span>&#10003;</span></div>
       <div class="item"><span>Free future updates + email support</span><span>&#10003;</span></div>
       <div class="item" style="border-bottom:0;color:var(--slate);font-size:13px"><span>29 cheezein. Mahino ki learning aur 100+ ghante ka kaam, tumhe ready milta hai. Ek baar ka payment.</span><span></span></div>
-      <div class="total"><span style="color:var(--slate)">Total</span><div><b id="now">Rs 299</b><span style="color:var(--slate);font-size:14px;margin-left:8px">ek baar ka payment</span></div></div>
-      <div style="background:var(--paper);border:1px solid var(--hl);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px">Ek gym se <b>Rs 15,000 tak</b>. Kit sirf <b>Rs 299</b>. Pehla gym hi <b>50 guna</b> wapas.</div>
+      <div class="total"><span style="color:var(--slate)">Total</span><div><s style="color:var(--slate);font-size:16px;margin-right:8px">Rs 999</s><b id="now">Rs 99</b><span style="background:var(--amber);color:var(--ink);font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;margin-left:8px">90% OFF</span><span style="color:var(--slate);font-size:14px;margin-left:8px">ek baar ka payment</span></div></div>
+      <div style="background:var(--paper);border:1px solid var(--hl);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px">Ek gym se <b>Rs 15,000 tak</b>. Launch price <b>Rs 99</b>: sirf pehle 100 buyers ke liye. Uske baad Rs 999. Pehla gym hi <b>150 guna</b> wapas.</div>
       <div class="timer" id="timer"><span id="tlabel"><b style="color:var(--amber);font-size:14px">FAST-ACTION BONUS</b><br>30 min mein pay karo: FREE Gym Owner Marketing Pack</span><b id="tleft">30:00</b></div>
-      <a class="btn" id="pay" href="https://payments.cashfree.com/forms/gym-automation-kit">Pay <span id="paynow">Rs 299</span> securely &rarr;</a>
+      <a class="btn" id="pay" href="https://payments.cashfree.com/forms/gym-kit-99">Pay <span id="paynow">Rs 99</span> securely &rarr;</a>
       <div class="note">Payment page pe <b style="color:var(--ink)">wahi email</b> daalna: <span id="em" style="color:var(--ink);font-weight:600"></span></div>
       <div class="trust"><span>&#128274; Secure by Cashfree</span><span>UPI, card, net banking</span><span>Kit 5 min mein email pe</span></div>
     </div>
@@ -139,7 +139,7 @@ a.back{color:var(--slate);font-size:14px;text-decoration:none}
     var start=Number(read(KEY)); if(!start){ start=Date.now(); store(KEY,String(start)); }
     (function tick(){
       var left=start+MS-Date.now();
-      if(left<=0){ $('tlabel').innerHTML='Fast-action bonus ka time khatam. Kit abhi bhi <b style="color:var(--amber)">Rs 299</b>.'; $('tleft').style.display='none'; return; }
+      if(left<=0){ $('tlabel').innerHTML='Fast-action bonus ka time khatam. Launch price abhi bhi <b style="color:var(--amber)">Rs 99</b>.'; $('tleft').style.display='none'; return; }
       var m=Math.floor(left/60000), s=Math.floor(left%60000/1000);
       $('tleft').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
       setTimeout(tick,1000);
