@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gym Automation Kit: ek gym = Rs 15,000 | Mago Labs</title>
+<meta name="description" content="Gyms ka fees ka jhanjhat khatam karo, aur har gym se Rs 15,000 tak kamao. Ready workflows, setup guide aur sales kit by Mago Labs.">
+<meta property="og:title" content="Ek gym = Rs 15,000. Gym Automation Kit by Mago Labs">
+<meta property="og:description" content="Ready workflows + setup guide + sales kit. Set karo, aur apne sheher ke gyms ko becho.">
+<meta property="og:image" content="https://automation.magolabs.in/img/og.jpg">
+<link rel="icon" href="img/face.jpg">
+<style>
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-ExtraBold.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{--ink:#0D0D0D;--slate:#7E7E7E;--soft:#A8A6A0;--paper:#FAFAF8;--hl:#E4E1D9;--hd:#2A2A28;--amber:#FFC53D;--mono:'DejaVu Sans Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Poppins,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+.lbl{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--slate)}
+.dark .lbl{color:var(--soft)}
+.mk{background:linear-gradient(transparent 30%,var(--amber) 30%,var(--amber) 90%,transparent 90%);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:var(--ink)}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.14}
+h1{font-size:clamp(44px,7.4vw,92px);font-weight:800}
+h2{font-size:clamp(32px,4.8vw,56px);font-weight:800}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.sub{color:var(--slate);font-size:clamp(17px,1.6vw,20px);max-width:540px}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .sub{color:var(--soft)}
+section{padding:110px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;padding:17px 30px;border-radius:999px;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,197,61,.35)}
+.btn .ar{transition:transform .15s ease}.btn:hover .ar{transform:translateX(3px)}
+.btn.sm{padding:10px 18px;font-size:14px}
+.ghost{color:var(--slate);font-size:14px;margin-top:14px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(250,250,248,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--hl)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:66px}
+nav img{height:26px;width:auto}
+
+/* hero */
+.hero{padding:80px 0 90px;overflow:hidden}
+.hero .g{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{margin:18px 0 22px}
+.hero .cta{margin-top:34px}
+.stack{position:relative;height:560px}
+.stack img{position:absolute;border-radius:30px;box-shadow:0 40px 80px rgba(13,13,13,.22)}
+.stack .p1{width:58%;left:2%;top:40px;transform:rotate(-5deg)}
+.stack .p2{width:58%;right:0;top:0;transform:rotate(4deg)}
+.chip{position:absolute;background:var(--ink);color:var(--paper);border-radius:16px;padding:12px 16px;font-weight:700;font-size:15px;box-shadow:0 20px 40px rgba(13,13,13,.25);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.chip b{color:var(--amber);font-size:20px}
+.chip.c1{left:-4%;bottom:70px}
+.chip.c2{right:2%;bottom:20px;background:var(--amber);color:var(--ink)}
+.chip.c2 b{color:var(--ink)}
+
+/* pain */
+.pain .big{font-size:clamp(70px,13vw,170px);font-weight:800;letter-spacing:-.05em;line-height:.9;margin:22px 0 10px}
+.pain .big span{color:var(--amber)}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.pains>div{border:1px solid var(--hd);border-radius:22px;padding:26px}
+.pains .ic{font-size:34px;margin-bottom:14px}
+.pains p{color:var(--soft);font-size:15px;margin-top:6px}
+
+/* fix */
+.fix{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.fix .card{background:#fff;border:1px solid var(--hl);border-radius:26px;padding:18px 18px 22px}
+.fix .card .im{background:var(--ink);border-radius:18px;height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:18px}
+.fix .card .im img{height:100%;width:auto;object-fit:contain}
+.fix .n{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--slate);letter-spacing:.14em}
+.fix h3{margin-top:4px}
+.fix p{color:var(--slate);font-size:14px;margin-top:4px}
+
+/* money */
+.money .row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.money .stat{border-top:2px solid var(--ink);padding-top:20px}
+.money .stat b{display:block;font-size:clamp(46px,5.6vw,72px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.money .stat span{color:var(--slate);font-size:15px}
+.chart{margin-top:64px;background:#fff;border:1px solid var(--hl);border-radius:28px;padding:34px}
+.chart .top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.bars{display:flex;align-items:flex-end;gap:10px;height:230px;margin-top:30px}
+.bars div{flex:1;background:var(--hl);border-radius:10px 10px 4px 4px;position:relative;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.bars div.hot{background:var(--amber)}
+.bars div i{position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--slate)}
+.bars div em{position:absolute;top:-24px;left:-10px;right:-10px;text-align:center;font-style:normal;font-size:12px;font-weight:700}
+.fine{color:var(--slate);font-size:12.5px;margin-top:40px}
+
+/* inside */
+.inside{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.inside>div{border:1px solid var(--hd);border-radius:22px;padding:24px;display:flex;gap:16px;align-items:flex-start}
+.inside .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--hd);display:flex;align-items:center;justify-content:center;font-size:22px}
+.inside p{color:var(--soft);font-size:14px;margin-top:2px}
+.flowshot{margin-top:18px;border:1px solid var(--hd);border-radius:22px;overflow:hidden}
+
+.groups{columns:3 300px;column-gap:16px;margin-top:50px}
+.grp{break-inside:avoid;border:1px solid var(--hd);border-radius:22px;padding:22px;margin-bottom:16px;display:inline-block;width:100%}
+.grp .gh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.grp .ic{width:42px;height:42px;border-radius:12px;background:var(--hd);display:flex;align-items:center;justify-content:center;font-size:20px}
+.grp .ct{margin-left:auto;font-family:var(--mono);font-weight:700;font-size:12px;background:var(--amber);color:var(--ink);border-radius:999px;padding:3px 10px}
+.grp ul{list-style:none;margin:0;padding:0}
+.grp li{padding:8px 0 8px 26px;border-top:1px solid var(--hd);font-size:14.5px;color:#d9d7d1;position:relative}
+.grp li:before{content:"\2713";position:absolute;left:2px;color:var(--amber);font-weight:700}
+/* founder */
+.founder{display:grid;grid-template-columns:.75fr 1.25fr;gap:56px;align-items:center}
+.founder img.p{border-radius:28px}
+.founder .logo{height:30px;width:auto;margin-top:26px}
+
+/* faq */
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--hl);padding:22px 0}
+.faq summary{cursor:pointer;list-style:none;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-weight:400;font-size:26px;line-height:1}
+.faq details[open] summary:after{content:"\2212"}
+.faq p{color:var(--slate);margin-top:10px}
+
+/* final */
+.final{text-align:center}
+.final h2{font-size:clamp(40px,6.5vw,84px)}
+.final .btn{margin-top:38px;font-size:19px;padding:20px 38px}
+footer{border-top:1px solid var(--hd);padding:34px 0 100px;color:var(--soft);font-size:13px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{height:22px;width:auto}
+.terms{max-width:820px;color:var(--soft);font-size:13px;margin-top:70px;border-top:1px solid var(--hd);padding-top:30px;text-align:left}
+.terms b{color:var(--paper);font-weight:600}
+.terms p{margin:6px 0 14px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;transform:translateY(110%);transition:transform .3s ease}
+.sticky.show{transform:none}
+.sticky .sb{max-width:1120px;margin:0 auto 14px;background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 8px 8px 26px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 14px 40px rgba(13,13,13,.35);width:calc(100% - 28px)}
+.sticky .sbt b{display:block;font-size:15px}.sticky .sbt span{color:var(--soft);font-size:12.5px}
+.sticky .btn{padding:13px 24px;font-size:16px;white-space:nowrap}
+.wa{position:fixed;right:18px;bottom:96px;z-index:31;display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:999px;padding:12px 16px 12px 13px;font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(13,13,13,.3);border:2px solid var(--amber)}
+.wa:hover{transform:translateY(-2px)}
+footer .sup a{color:var(--paper);text-decoration:none;font-weight:600}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){
+  .hero .g,.founder{grid-template-columns:1fr}
+  .stack{height:440px;max-width:460px;margin:10px auto 0;width:100%}
+  .pains,.money .row,.inside{grid-template-columns:1fr}
+  .fix{grid-template-columns:1fr 1fr}
+  .fix .card .im{height:230px}
+  section{padding:76px 0}
+  .sticky .sbt{display:none}.sticky .sb{padding:8px;border-radius:999px}.sticky .btn{width:100%;justify-content:center}
+  .wa span{display:none}.wa{padding:13px;bottom:86px}
+  .bars{gap:5px}
+  .bars div em{display:none}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn,.bars div{transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="w">
+  <a href="#top"><img src="img/logo-light.png" alt="Mago Labs"></a>
+  <a class="btn sm" href="checkout.html">Get Access Now</a>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero" id="top"><div class="w g">
+  <div>
+    <span class="lbl">Gym Automation Kit</span>
+    <h1>Ek gym =<br><span class="mk">Rs 15,000.</span></h1>
+    <p class="sub">Har gym ka sabse bada dard: <b style="color:var(--ink)">fees.</b> Tum use khatam karo, aur har gym se kamao. Ready system, bas set karo aur becho.</p>
+    <div class="cta"><a class="btn" href="checkout.html">Get Access Now <span class="ar">&rarr;</span></a></div>
+    <p class="ghost">Mahino ki learning + 100+ ghante ka kaam, tumhare liye ready &nbsp;&middot;&nbsp; Instant access &nbsp;&middot;&nbsp; Koi coding nahi &nbsp;&middot;&nbsp; 2,000+ logon ne maanga</p>
+  </div>
+  <div class="stack">
+    <img class="p1" src="img/welcome.jpg" alt="WhatsApp welcome message">
+    <img class="p2" src="img/dash.jpg" alt="Gym owner dashboard">
+    <div class="chip c1">&#128176; Payment aaya <b>Rs 1,500</b></div>
+    <div class="chip c2">4 gyms <b>= Rs 60,000</b></div>
+  </div>
+</div></header>
+
+<!-- PAIN -->
+<section class="dark pain"><div class="w">
+  <span class="lbl rv">Gym owner ka dard</span>
+  <div class="big rv">Rs 30,000<span>.</span></div>
+  <p class="sub rv" style="font-size:22px;max-width:640px">Itna paisa ek 300 member wala gym <b style="color:var(--paper)">har mahine</b> kho deta hai. Sirf isliye ki fees time pe yaad nahi dilayi.</p>
+  <div class="pains">
+    <div class="rv"><div class="ic">&#128210;</div><h3>Register aur diary</h3><p>Kiski fees baaki hai, kisi ko pata nahi.</p></div>
+    <div class="rv"><div class="ic">&#128222;</div><h3>Roz ke calls</h3><p>Owner khud members ke peeche bhaagta hai.</p></div>
+    <div class="rv"><div class="ic">&#128682;</div><h3>Chupchaap chale gaye</h3><p>Renew bhool gaye, aur gym ka paisa gaya.</p></div>
+  </div>
+  <div class="rv" style="text-align:center;margin-top:48px"><a class="btn" href="checkout.html">Get Access Now <span class="ar">&rarr;</span></a></div>
+</div></section>
+
+<!-- FIX -->
+<section><div class="w">
+  <span class="lbl rv">Tumhara system</span>
+  <h2 class="rv" style="margin-top:14px">Sab kuch <span class="mk">WhatsApp pe,</span><br>apne aap.</h2>
+  <div class="fix">
+    <div class="card rv"><div class="im"><img src="img/form.jpg" alt="QR joining form"></div><span class="n">01</span><h3>QR se join</h3><p>Member khud entry karta hai.</p></div>
+    <div class="card rv"><div class="im"><img src="img/reminders.jpg" alt="3 WhatsApp reminders" style="width:100%;height:auto"></div><span class="n">02</span><h3>3 reminders</h3><p>Payment link ke saath.</p></div>
+    <div class="card rv"><div class="im"><img src="img/paid.jpg" alt="Payment received"></div><span class="n">03</span><h3>Auto renew</h3><p>Paisa aaya, membership aage.</p></div>
+    <div class="card rv"><div class="im"><img src="img/report.jpg" alt="Owner report on WhatsApp"></div><span class="n">04</span><h3>Live report</h3><p>"report" likho, sab samne.</p></div>
+  </div>
+  <div class="rv" style="text-align:center;margin-top:48px"><a class="btn" href="checkout.html">Get Access Now <span class="ar">&rarr;</span></a></div>
+</div></section>
+
+<!-- MONEY -->
+<section class="money" style="padding-top:20px"><div class="w">
+  <span class="lbl rv">Tumhari kamaai</span>
+  <h2 class="rv" style="margin-top:14px">Gym bachata hai.<br><span class="mk">Tum kamaate ho.</span></h2>
+  <div class="row">
+    <div class="stat rv"><b>Rs 15K</b><span>ek bade gym ka setup</span></div>
+    <div class="stat rv"><b>Rs 60K</b><span>4 gyms, ek mahine mein</span></div>
+    <div class="stat rv"><b>+ Rs 5K</b><span>har gym, har mahine, alag se</span></div>
+  </div>
+  <div class="chart rv">
+    <div class="top">
+      <div><span class="lbl">Recurring income</span><h3 style="font-size:24px;margin-top:6px">4 naye gyms har mahine</h3></div>
+      <div style="text-align:right"><span class="lbl">Mahina 12</span><div style="font-size:34px;font-weight:800;letter-spacing:-.03em">Rs 2.4 lakh<span style="font-size:16px;color:var(--slate);font-weight:500"> / mahina</span></div></div>
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+  <p class="fine rv">Example: setup Rs 3,000 se 15,000 aur retainer Rs 1,000 se 5,000, gym size ke hisaab se. Chart bade gyms (Rs 5,000/mahina) ke hisaab se hai. Kamaai tumhari mehnat pe depend karti hai, koi guarantee nahi.</p>
+  <div class="rv" style="text-align:center;margin-top:48px"><a class="btn" href="checkout.html">Get Access Now <span class="ar">&rarr;</span></a></div>
+</div></section>
+
+<!-- INSIDE -->
+<section class="dark" id="inside"><div class="w">
+  <span class="lbl rv">Kit mein kya hai</span>
+  <h2 class="rv" style="margin-top:14px">29 cheezein.<br><span class="mk">Ek kit.</span></h2>
+  <p class="sub rv" style="margin-top:18px">Maine ise seekhne mein <b style="color:var(--paper)">mahine</b> lagaye aur banane mein <b style="color:var(--paper)">100+ ghante</b>. Tumhe sab ready milta hai, bina mahino ki learning aur bina 100+ ghante ke kaam ke.</p>
+  <div class="groups"><div class="grp rv"><div class="gh"><span class="ic">&#9881;&#65039;</span><h3>System</h3><span class="ct">9</span></div><ul><li>New member + WhatsApp welcome workflow</li><li>3-step fee reminder workflow, payment link ke saath</li><li>Payment checker workflow (har minute)</li><li>Auto renewal + thank you workflow</li><li>Owner WhatsApp commands: report, paid, demo</li><li>Daily 9 PM owner report workflow</li><li>PIN-protected owner dashboard</li><li>WhatsApp templates setup workflow (5 templates)</li><li>Workflow Customiser: har gym ki files 2 min mein</li></ul></div><div class="grp rv"><div class="gh"><span class="ic">&#128203;</span><h3>Templates</h3><span class="ct">3</span></div><ul><li>Members Google Sheet template</li><li>Joining form ke exact questions</li><li>5 WhatsApp message template texts</li></ul></div><div class="grp rv"><div class="gh"><span class="ic">&#128214;</span><h3>Seekho</h3><span class="ct">3</span></div><ul><li>Setup guide, 13 pages, screenshots ke saath</li><li>Problems aur fixes ka poora page</li><li>Explainer video</li></ul></div><div class="grp rv"><div class="gh"><span class="ic">&#128176;</span><h3>Becho</h3><span class="ct">8</span></div><ul><li>Sales kit, 12 pages</li><li>Gym size ke hisaab se pricing table</li><li>7 minute ka demo script</li><li>Hinglish walk-in aur call scripts</li><li>WhatsApp aur Instagram messages</li><li>9 objections ke ready jawab</li><li>Onboarding checklist + handover message</li><li>Upsell ideas: aur zyada kamaai</li></ul></div><div class="grp rv"><div class="gh"><span class="ic">&#127873;</span><h3>Bonus</h3><span class="ct">4</span></div><ul><li>Gym Loss Calculator: owner ka loss live dikhao</li><li>Proposal template (Word), bas naam bharo</li><li>QR reception poster maker, print ready</li><li>100 Gyms lead tracker (Excel / Google Sheets)</li></ul></div><div class="grp rv"><div class="gh"><span class="ic">&#129309;</span><h3>Saath mein</h3><span class="ct">2</span></div><ul><li>Free future updates, email pe</li><li>Email support: bas reply karo</li></ul></div></div>
+  <div class="flowshot rv"><img src="img/flow.jpg" alt="Real n8n workflow from the kit"></div>
+  <div class="rv" style="text-align:center;margin-top:44px"><a class="btn" href="checkout.html">Get Access Now <span class="ar">&rarr;</span></a></div>
+</div></section>
+
+<!-- FOUNDER -->
+<section><div class="w founder">
+  <img class="p rv" src="img/burhan.jpg" alt="Burhan Kapasi, founder of Mago Labs">
+  <div>
+    <span class="lbl rv">Founder</span>
+    <h2 class="rv" style="margin-top:14px">Maine banaya.<br><span class="mk">Tum becho.</span></h2>
+    <p class="sub rv" style="margin-top:20px">Main Burhan Kapasi, Mago Labs ka founder. Banking aur fintech mein 8 saal sales kiya, ab businesses ke liye websites aur automations banata hoon. Ye wahi system hai jo meri reel mein dekha, tested aur ready.</p>
+    <img class="logo rv" src="img/logo-light.png" alt="Mago Labs">
+    <div class="rv" style="margin-top:28px"><a class="btn" href="checkout.html">Get Access Now <span class="ar">&rarr;</span></a></div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section style="padding-top:10px"><div class="w faq">
+  <h2 class="rv" style="margin-bottom:24px">Sawaal</h2>
+  <details><summary>Coding aani chahiye?</summary><p>Nahi. Workflows ready hain. Guide mein har click likha hai.</p></details>
+  <details><summary>Ek gym se sach mein Rs 15,000?</summary><p>Bade gyms (250+ members) ke liye Rs 15,000 setup normal hai. Chhote gyms Rs 3,000 se shuru. Sales kit mein size ke hisaab se poori pricing hai.</p></details>
+  <details><summary>Kit kaise milega?</summary><p>Payment ke turant baad email pe, 5 minute ke andar. Google Drive link mein saari files.</p></details>
+  <details><summary>Aur kya kharcha lagega?</summary><p>Seekhne ke liye sab free. Clients ke liye ek VPS, lagbhag Rs 600 to 1,000 mahina, 10 to 15 gyms ke liye.</p></details>
+  <details><summary>Official WhatsApp hai?</summary><p>Haan, Meta ka official WhatsApp Cloud API. Koi unofficial tool nahi.</p></details>
+  <details><summary>Help chahiye?</summary><p>WhatsApp karo <a href="https://wa.me/919099245605?text=Hi%20Burhan%2C%20Gym%20Automation%20Kit%20ke%20baare%20mein%20sawaal%20hai" style="font-weight:600">+91 90992 45605</a> ya email <a href="mailto:burhan@magolabs.in" style="font-weight:600">burhan@magolabs.in</a>. Kharidne se pehle bhi, baad mein bhi.</p></details>
+  <details><summary>Refund?</summary><p>Digital product hai, delivery ke baad refund nahi. Kit 24 ghante mein na mile toh email karo: theek karenge ya poora refund.</p></details>
+  <div style="margin-top:40px"><a class="btn" href="checkout.html">Get Access Now <span class="ar">&rarr;</span></a></div>
+</div></section>
+
+<!-- FINAL -->
+<section class="dark final"><div class="w">
+  <span class="lbl rv">Shuru karo</span>
+  <h2 class="rv" style="margin-top:16px">Pehla gym.<br><span class="mk">Pehle Rs 15,000.</span></h2>
+  <a class="btn rv" href="checkout.html">Get Access Now <span class="ar">&rarr;</span></a>
+  <p class="ghost rv" style="color:var(--soft)">2 simple steps &nbsp;&middot;&nbsp; Secure payment by Cashfree</p>
+
+  <div class="terms" id="terms">
+    <b>Terms.</b><p>Gym Automation Kit ek digital product hai jo Mago Labs (Surat, Gujarat) bechta hai. Kharidne par tumhe kit apne aur apne clients ke liye use karne ki permission milti hai. Files resell, share ya public upload karna mana hai. Meta, Google, Razorpay, n8n aur hosting ke rules, prices aur screens badal sakte hain. Kamaai ki koi guarantee nahi. Kit ka price checkout pe, payment se pehle, saaf dikhaya jaata hai.</p>
+    <b>Refund policy.</b><p>Delivery ke baad refund nahi hota. Payment ke 24 ghante mein kit na mile ya files na khulein, toh 7 din ke andar burhan@magolabs.in pe email karo. Kit dobara bhejenge, ya problem theek na ho toh poora refund.</p>
+    <b>Privacy.</b><p>Naam, email aur phone sirf kit bhejne aur support ke liye use hote hain. Hum unhe bechte nahi. Payment Cashfree pe hota hai.</p>
+    <b>Contact.</b><p>Mago Labs, Nanpura, Surat 395001, Gujarat. burhan@magolabs.in &nbsp;&middot;&nbsp; +91 90992 45605</p>
+  </div>
+</div></section>
+
+<footer class="dark"><div class="w">
+  <img src="img/logo-dark.png" alt="Mago Labs">
+  <div class="sup">Support: <a href="https://wa.me/919099245605">WhatsApp +91 90992 45605</a> &nbsp;&middot;&nbsp; <a href="mailto:burhan@magolabs.in">burhan@magolabs.in</a></div>
+  <div>&copy; 2026 Mago Labs &nbsp;&middot;&nbsp; <a href="https://magolabs.in" style="text-decoration:none">magolabs.in</a> &nbsp;&middot;&nbsp; <a href="#terms" style="text-decoration:none">Terms and refund</a></div>
+</div></footer>
+
+<div class="sticky" id="sticky"><div class="sb">
+  <div class="sbt"><b>Gym Automation Kit</b><span>29 cheezein &middot; Instant access</span></div>
+  <a class="btn" href="checkout.html">Get Access Now <span class="ar">&rarr;</span></a>
+</div></div>
+<a class="wa" href="https://wa.me/919099245605?text=Hi%20Burhan%2C%20Gym%20Automation%20Kit%20ke%20baare%20mein%20sawaal%20hai" target="_blank" rel="noopener" aria-label="WhatsApp support">
+  <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.9C29 8.7 23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.1 16 5.1S27 9.9 27 15.8 22.1 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+  <span>WhatsApp support</span>
+</a>
+
+<script>
+(function(){
+  var st=document.getElementById('sticky');
+  function sc(){ st.classList.toggle('show', window.scrollY > 520); }
+  window.addEventListener('scroll',sc,{passive:true}); sc();
+  // growth bars: retainer after each month, 4 big gyms a month at Rs 5,000
+  var bars=document.getElementById('bars'), html='';
+  for(var m=1;m<=12;m++){ var v=m*4*5000; html+='<div data-h="'+(v/240000*100)+'" class="'+(m===12?'hot':'')+'" style="height:2%"><em>'+(v>=100000?(v/100000).toFixed(1)+'L':(v/1000)+'K')+'</em><i>M'+m+'</i></div>'; }
+  bars.innerHTML=html;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function grow(){ [].forEach.call(bars.children,function(b){ b.style.height=Math.max(4,b.getAttribute('data-h'))+'%'; }); }
+  var els=document.querySelectorAll('.rv');
+  if(reduce||!('IntersectionObserver' in window)){ [].forEach.call(els,function(e){e.classList.add('in')}); grow(); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); if(e.target.classList.contains('chart')) grow(); io.unobserve(e.target); } }); },{threshold:.15});
+  [].forEach.call(els,function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
