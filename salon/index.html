@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://automation.magolabs.in/img/og.jpg?v=2">
 <link rel="canonical" href="https://automation.magolabs.in/salon">
 <meta name="theme-color" content="#0D0D0D">
-<link rel="icon" href="/img/face.jpg">
+<link rel="icon" type="image/png" href="/img/favicon-64.png"><link rel="apple-touch-icon" href="/img/favicon-180.png">
 <style>
 @font-face{font-family:Poppins;src:url(/fonts/Poppins-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Poppins;src:url(/fonts/Poppins-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
@@ -282,6 +282,43 @@ footer .bot{border-top:1px solid var(--hd);margin-top:40px;padding-top:22px;disp
 .story b{display:block;margin-top:10px;font-size:15px}.story small{color:var(--slate);font-size:13px}
 @media(max-width:900px){.kitprev{grid-template-columns:1fr 1fr}.story{grid-template-columns:1fr 1fr 1fr}}
 @media(max-width:560px){.story{grid-template-columns:1fr 1fr}}
+
+/* v2: kit previews, groups, mobile swipe rows */
+.kitprev{grid-template-columns:repeat(3,1fr)}
+.kitprev figure{background:#141414;border:1px solid #262626;padding:10px;border-radius:20px}
+.kitprev .im{border-radius:12px;overflow:hidden;background:#fff}
+.kitprev img{aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:0}
+.kitprev figcaption{padding:4px 6px 4px;color:var(--soft);font-weight:400;font-size:14px}
+.kitprev figcaption b{display:block;color:var(--paper);font-size:16px;font-weight:700;margin-bottom:2px}
+.tapnote{color:var(--soft);font-size:14px;margin:40px 0 0;text-align:center}
+details.grp{cursor:pointer}details.grp summary{list-style:none;margin-bottom:0}details.grp summary::-webkit-details-marker{display:none}
+details.grp[open] summary{margin-bottom:10px}
+.grp .ch{width:28px;height:28px;border-radius:50%;border:1px solid var(--hd);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--amber);margin-left:10px;transition:transform .2s}
+details.grp[open] .ch{transform:rotate(45deg)}
+.grp .ct{margin-left:auto}
+@media(max-width:900px){
+  .kitprev,.story{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:-18px;margin-right:-18px;padding:4px 18px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .kitprev::-webkit-scrollbar,.story::-webkit-scrollbar{display:none}
+  .kitprev figure{flex:0 0 80%;scroll-snap-align:center}
+  .story>div{flex:0 0 46%;scroll-snap-align:center}
+  .groups{columns:1}
+  .grp{padding:11px 14px;margin-bottom:8px;border-radius:16px}.grp .ic{width:34px;height:34px;font-size:17px}.grp h3{font-size:17px}
+  section{padding:54px 0}
+  .founder{gap:26px}.founder img.p{max-height:340px;width:100%;object-fit:cover;object-position:top}
+}
+.swipe{display:none;color:var(--slate);font-size:13px;text-align:center;margin-top:6px}.dark .swipe{color:var(--soft)}
+@media(max-width:900px){.swipe{display:block}}
+
+@media(max-width:900px){
+  .pain .big{margin:14px 0 6px}
+  .pains{gap:8px;margin-top:26px}
+  .pains>div{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px}
+  .pains .ic{font-size:24px;margin:0}.pains h3{font-size:16px}.pains p{display:none}
+  .pain .w>.rv:last-child,.try>div:first-child>.rv:last-child{display:none}
+  .try{gap:22px}.try .cmds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ph{height:430px}
+  .final{padding:56px 0}
+}
 </style>
 </head>
 <body>
@@ -339,6 +376,7 @@ footer .bot{border-top:1px solid var(--hd);margin-top:40px;padding-top:22px;disp
     <div class="rv"><img src="/img/salon/bday.jpg" alt="Birthday offer"><b>5. Birthday</b><small>Gift, apne aap</small></div>
     <div class="rv"><img src="/img/salon/report.jpg" alt="9 PM report"><b>6. Report</b><small>Raat 9 baje</small></div>
   </div>
+  <div class="swipe">&larr; swipe karo &rarr;</div>
   <div class="rv" style="text-align:center;margin-top:48px"><a class="btn" href="/salon/checkout">Get Access Now <span class="ar">&rarr;</span></a></div>
 </div></section>
 
@@ -361,12 +399,7 @@ footer .bot{border-top:1px solid var(--hd);margin-top:40px;padding-top:22px;disp
 <section class="money" style="padding-top:20px"><div class="w">
   <span class="lbl rv">Tumhari kamaai</span>
   <h2 class="rv" style="margin-top:14px">Salon kamata hai.<br><span class="mk sw">Tum bhi.</span></h2>
-  <div class="row">
-    <div class="stat rv"><b>Rs 15K</b><span>ek salon ka setup</span></div>
-    <div class="stat rv"><b>Rs 75K</b><span>5 salons, ek mahine mein</span></div>
-    <div class="stat rv"><b>+ Rs 3K</b><span>har salon, har mahine, alag se</span></div>
-  </div>
-  <div class="calc rv">
+  <div class="calc rv" style="margin-top:40px">
     <div>
       <span class="lbl">Apni kamaai calculate karo</span>
       <h3 style="font-size:26px;margin:8px 0 22px">Tum kitne salons karoge?</h3>
@@ -382,29 +415,22 @@ footer .bot{border-top:1px solid var(--hd);margin-top:40px;padding-top:22px;disp
       <a class="btn" href="/salon/checkout">Ye kamaai shuru karo <span class="ar">&rarr;</span></a>
     </div>
   </div>
-  <div class="chart rv">
-    <div class="top">
-      <div><span class="lbl">Recurring income</span><h3 style="font-size:24px;margin-top:6px">5 naye salons har mahine</h3></div>
-      <div style="text-align:right"><span class="lbl">Mahina 12</span><div style="font-size:34px;font-weight:800;letter-spacing:-.03em">Rs 1.8 lakh<span style="font-size:16px;color:var(--slate);font-weight:500"> / mahina</span></div></div>
-    </div>
-    <div class="bars" id="bars"></div>
-  </div>
   <p class="fine rv">Example: setup Rs 15,000 aur Rs 3,000 monthly per salon (chhote salons Rs 7,500 + Rs 1,500). Kamaai tumhari mehnat pe depend karti hai, koi guarantee nahi.</p>
-  <div class="rv" style="text-align:center;margin-top:48px"><a class="btn" href="/salon/checkout">Get Access Now <span class="ar">&rarr;</span></a></div>
 </div></section>
 
 <section class="dark" id="inside"><div class="w">
   <span class="lbl rv">Kit mein kya hai</span>
   <h2 class="rv" style="margin-top:14px"><span class="cnt" data-to="29">29</span> cheezein.<br><span class="mk sw">Ek kit.</span></h2>
   <div class="kitprev">
-    <figure class="rv"><img src="/img/salon/kit/cust.jpg" alt="Workflow Customiser"><figcaption>Workflow Customiser: har salon ki files 2 min mein</figcaption></figure>
-    <figure class="rv"><img src="/img/salon/kit/guide.jpg" alt="Setup Guide"><figcaption>Setup Guide, screenshots ke saath</figcaption></figure>
-    <figure class="rv"><img src="/img/salon/kit/sales.jpg" alt="Sales Kit"><figcaption>Sales Kit, 12 pages</figcaption></figure>
-    <figure class="rv"><img src="/img/salon/kit/demo.jpg" alt="Demo script"><figcaption>7 minute ka demo script</figcaption></figure>
-    <figure class="rv"><img src="/img/salon/kit/calc.jpg" alt="Salon Loss Calculator"><figcaption>Bonus: Salon Loss Calculator</figcaption></figure>
-    <figure class="rv"><img src="/img/salon/kit/poster.jpg" alt="QR Counter Poster Maker"><figcaption>Bonus: QR counter poster maker</figcaption></figure>
+    <figure class="rv"><div class="im"><img src="/img/salon/kit/cust.jpg" alt="Workflow Customiser" loading="lazy"></div><figcaption><b>Workflow Customiser</b>Har naye salon ki files, 2 minute mein</figcaption></figure>
+    <figure class="rv"><div class="im"><img src="/img/salon/kit/guide.jpg" alt="Setup Guide" loading="lazy"></div><figcaption><b>Setup Guide</b>Har step, screenshot ke saath</figcaption></figure>
+    <figure class="rv"><div class="im"><img src="/img/salon/kit/sales.jpg" alt="Sales Kit" loading="lazy"></div><figcaption><b>Sales Kit</b>Pehla client kaise lein, pricing tak</figcaption></figure>
+    <figure class="rv"><div class="im"><img src="/img/salon/kit/demo.jpg" alt="7 min demo script" loading="lazy"></div><figcaption><b>7 min demo script</b>Owner ke saamne kya bolna hai</figcaption></figure>
+    <figure class="rv"><div class="im"><img src="/img/salon/kit/calc.jpg" alt="Bonus: Loss Calculator" loading="lazy"></div><figcaption><b>Bonus: Loss Calculator</b>Owner ko uska nuksaan dikhao</figcaption></figure>
+    <figure class="rv"><div class="im"><img src="/img/salon/kit/poster.jpg" alt="Bonus: QR Poster Maker" loading="lazy"></div><figcaption><b>Bonus: QR Poster Maker</b>Counter ka poster, print ready</figcaption></figure>
   </div>
-  <div class="groups" style="margin-top:44px"><div class="grp rv"><div class="gh"><span class="ic">&#9881;&#65039;</span><h3>System</h3><span class="ct">9</span></div><ul><li>QR customer form</li><li>New customer + WhatsApp thank-you</li><li>Monthly treatment reminders</li><li>Birthday gift offer</li><li>Customer reply: owner alert</li><li>Daily 9 PM owner report</li><li>Treatment presets: Keratin, Smoothening, Colour, Spa, Facial</li><li>WhatsApp templates setup (5 templates)</li><li>Workflow Customiser: har salon ki files 2 min mein</li></ul></div><div class="grp rv"><div class="gh"><span class="ic">&#128203;</span><h3>Templates</h3><span class="ct">3</span></div><ul><li>Customers Google Sheet template</li><li>Customer form ke exact questions</li><li>5 WhatsApp message template texts</li></ul></div><div class="grp rv"><div class="gh"><span class="ic">&#128214;</span><h3>Seekho</h3><span class="ct">3</span></div><ul><li>Setup guide, 14 pages, screenshots ke saath</li><li>Problems aur fixes ka poora page</li><li>Running costs, saaf saaf</li></ul></div><div class="grp rv"><div class="gh"><span class="ic">&#128176;</span><h3>Becho</h3><span class="ct">8</span></div><ul><li>Sales kit, 12 pages</li><li>Salon size ke hisaab se pricing</li><li>7 minute ka demo script</li><li>Hinglish walk-in aur call scripts</li><li>WhatsApp aur Instagram messages</li><li>9 objections ke ready jawab</li><li>Onboarding checklist + handover message</li><li>Upsell ideas</li></ul></div><div class="grp rv"><div class="gh"><span class="ic">&#127873;</span><h3>Bonus</h3><span class="ct">4</span></div><ul><li>Salon Loss Calculator</li><li>Proposal template (Word)</li><li>QR counter poster maker</li><li>100 Salons lead tracker</li></ul></div><div class="grp rv"><div class="gh"><span class="ic">&#129309;</span><h3>Saath mein</h3><span class="ct">2</span></div><ul><li>Free future updates, email pe</li><li>Email support: bas reply karo</li></ul></div></div>
+  <div class="swipe">&larr; swipe karo &rarr;</div>
+  <p class="tapnote">Har group pe tap karke dekho, andar kya hai</p><div class="groups" style="margin-top:14px"><details class="grp rv"><summary class="gh"><span class="ic">&#9881;&#65039;</span><h3>System</h3><span class="ct">9</span><span class="ch">+</span></summary><ul><li>QR customer form</li><li>New customer + WhatsApp thank-you</li><li>Monthly treatment reminders</li><li>Birthday gift offer</li><li>Customer reply: owner alert</li><li>Daily 9 PM owner report</li><li>Treatment presets: Keratin, Smoothening, Colour, Spa, Facial</li><li>WhatsApp templates setup (5 templates)</li><li>Workflow Customiser: har salon ki files 2 min mein</li></ul></details><details class="grp rv"><summary class="gh"><span class="ic">&#128203;</span><h3>Templates</h3><span class="ct">3</span><span class="ch">+</span></summary><ul><li>Customers Google Sheet template</li><li>Customer form ke exact questions</li><li>5 WhatsApp message template texts</li></ul></details><details class="grp rv"><summary class="gh"><span class="ic">&#128214;</span><h3>Seekho</h3><span class="ct">3</span><span class="ch">+</span></summary><ul><li>Setup guide, 14 pages, screenshots ke saath</li><li>Problems aur fixes ka poora page</li><li>Running costs, saaf saaf</li></ul></details><details class="grp rv"><summary class="gh"><span class="ic">&#128176;</span><h3>Becho</h3><span class="ct">8</span><span class="ch">+</span></summary><ul><li>Sales kit, 12 pages</li><li>Salon size ke hisaab se pricing</li><li>7 minute ka demo script</li><li>Hinglish walk-in aur call scripts</li><li>WhatsApp aur Instagram messages</li><li>9 objections ke ready jawab</li><li>Onboarding checklist + handover message</li><li>Upsell ideas</li></ul></details><details class="grp rv"><summary class="gh"><span class="ic">&#127873;</span><h3>Bonus</h3><span class="ct">4</span><span class="ch">+</span></summary><ul><li>Salon Loss Calculator</li><li>Proposal template (Word)</li><li>QR counter poster maker</li><li>100 Salons lead tracker</li></ul></details><details class="grp rv"><summary class="gh"><span class="ic">&#129309;</span><h3>Saath mein</h3><span class="ct">2</span><span class="ch">+</span></summary><ul><li>Free future updates, email pe</li><li>Email support: bas reply karo</li></ul></details></div>
   <div class="rv" style="text-align:center;margin-top:44px"><a class="btn" href="/salon/checkout">Get Access Now <span class="ar">&rarr;</span></a></div>
 </div></section>
 
@@ -423,7 +449,7 @@ footer .bot{border-top:1px solid var(--hd);margin-top:40px;padding-top:22px;disp
   <h2 class="rv" style="margin-bottom:24px">Sawaal</h2>
   <details><summary>Coding aani chahiye?</summary><p>Nahi. Workflows ready hain. Guide mein har click likha hai.</p></details>
   <details><summary>Setup mein kitna time?</summary><p>Kit ke saath setup ka kaam lagbhag 15 minute. WhatsApp templates Meta approve karta hai, usme kuch ghante se ek din lagta hai.</p></details>
-  <details><summary>Kit kaise milega?</summary><p>Payment ke baad email pe Google Drive link, saari files ke saath.</p></details>
+  <details><summary>Kit kaise milega?</summary><p>Access lete hi email pe Google Drive link aa jaata hai, saari files ke saath. Turant.</p></details>
   <details><summary>Aur kya kharcha lagega?</summary><p>Seekhne ke liye sab free. Clients ke liye ek VPS, lagbhag Rs 600 to 1,000 mahina, 10 to 15 salons ke liye. WhatsApp messages ka kharcha salon deta hai.</p></details>
   <details><summary>Official WhatsApp hai?</summary><p>Haan, Meta ka official WhatsApp Cloud API.</p></details>
   <details><summary>Help chahiye?</summary><p>Email karo <a href="mailto:burhan@magolabs.in" style="font-weight:600">burhan@magolabs.in</a>.</p></details>
@@ -431,14 +457,9 @@ footer .bot{border-top:1px solid var(--hd);margin-top:40px;padding-top:22px;disp
 </div></section>
 
 <section class="dark final" id="get"><div class="w">
-  <span class="lbl rv">Bas 3 steps</span>
+  <span class="lbl rv">Shuru karo</span>
   <h2 class="rv" style="margin-top:16px">Tumhara pehla salon<br><span class="mk sw">wait&nbsp;kar&nbsp;raha&nbsp;hai.</span></h2>
-  <div class="steps3 rv">
-    <div><span>1</span><b>Details bharo</b><p>Naam, WhatsApp, email. 20 second.</p></div>
-    <div><span>2</span><b>Access lo</b><p>Ek click, aur kit tumhara.</p></div>
-    <div><span>3</span><b>Kit email pe</b><p>Drive link, poora kit.</p></div>
-  </div>
-  <a class="btn pulse" href="/salon/checkout">Get Access Now <span class="ar">&rarr;</span></a>
+  <a class="btn pulse" href="/salon/checkout" style="margin-top:34px">Get Access Now <span class="ar">&rarr;</span></a>
   <div class="trust rv"><span>&#9889; Instant access</span><span>&#128193; 29 cheezein</span><span>&#9993; Email support</span></div>
 </div></section>
 
@@ -467,10 +488,10 @@ footer .bot{border-top:1px solid var(--hd);margin-top:40px;padding-top:22px;disp
   window.addEventListener('scroll',sc,{passive:true}); sc();
   // growth bars: 5 salons a month at Rs 3,000
   var bars=document.getElementById('bars'), html='';
-  for(var m=1;m<=12;m++){ var v=m*5*3000; html+='<div data-h="'+(v/180000*100)+'" class="'+(m===12?'hot':'')+'" style="height:2%"><em>'+(v>=100000?(v/100000).toFixed(1)+'L':(v/1000)+'K')+'</em><i>M'+m+'</i></div>'; }
-  bars.innerHTML=html;
+  if(bars) for(var m=1;m<=12;m++){ var v=m*5*3000; html+='<div data-h="'+(v/180000*100)+'" class="'+(m===12?'hot':'')+'" style="height:2%"><em>'+(v>=100000?(v/100000).toFixed(1)+'L':(v/1000)+'K')+'</em><i>M'+m+'</i></div>'; }
+  if(bars) bars.innerHTML=html;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function grow(){ [].forEach.call(bars.children,function(b){ b.style.height=Math.max(4,b.getAttribute('data-h'))+'%'; }); }
+  function grow(){ if(!bars) return; [].forEach.call(bars.children,function(b){ b.style.height=Math.max(4,b.getAttribute('data-h'))+'%'; }); }
   var els=document.querySelectorAll('.rv');
   if(reduce||!('IntersectionObserver' in window)){ [].forEach.call(els,function(e){e.classList.add('in')}); grow(); return; }
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); if(e.target.classList.contains('chart')) grow(); io.unobserve(e.target); } }); },{threshold:.15});
@@ -512,6 +533,7 @@ footer .bot{border-top:1px solid var(--hd);margin-top:40px;padding-top:22px;disp
     setTimeout(function(){ts.textContent='typing...';var t=add('b t','<i></i><i></i><i></i>');
       setTimeout(function(){t.remove();add('b',r[1]);ts.textContent='online';busy=false},1100)},350);
   })});
+  if(matchMedia("(min-width:901px)").matches)[].forEach.call(document.querySelectorAll("details.grp"),function(d){d.open=true});
   // calculator
   var seg=document.getElementById('seg'),gr=document.getElementById('gr'),gv=document.getElementById('gv');
   var o1=document.getElementById('o1'),o2=document.getElementById('o2'),o3=document.getElementById('o3'),cur=0,anim=null;
