@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salon Automation Kit: 1 salon = Rs 15,000 | Mago Labs</title>
+<meta name="description" content="Ready-made WhatsApp automation for salons: QR form, treatment reminders, birthday offers, owner alerts and a 9 PM report. Set it up for salons and charge Rs 15,000 a year.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://automation.magolabs.in/salon">
+<meta property="og:title" content="Salon Automation Kit by Mago Labs">
+<meta property="og:description" content="1 salon = Rs 15,000. Ready n8n workflows, Sheet, WhatsApp templates and setup guide.">
+<meta property="og:image" content="https://automation.magolabs.in/img/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://automation.magolabs.in/salon">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="icon" href="/img/face.jpg">
+<style>
+@font-face{font-family:Poppins;src:url(/fonts/Poppins-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(/fonts/Poppins-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(/fonts/Poppins-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url(/fonts/Poppins-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Poppins;src:url(/fonts/Poppins-ExtraBold.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{--ink:#0D0D0D;--slate:#7E7E7E;--soft:#A8A6A0;--paper:#FAFAF8;--hl:#E4E1D9;--hd:#2A2A28;--amber:#FFC53D;--mono:'DejaVu Sans Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Poppins,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:30;background:rgba(250,250,248,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--hl)}
+.bar .w{display:flex;align-items:center;justify-content:space-between;height:62px}
+.bar img{height:24px;width:auto;display:block}
+.lbl{font-family:var(--mono);color:var(--slate);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(38px,6.2vw,66px);line-height:1.06;letter-spacing:-.035em;margin:14px 0 16px;font-weight:800}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.1;letter-spacing:-.03em;margin:10px 0 14px;font-weight:800}
+.mk{position:relative;z-index:0;padding:0 .08em;white-space:nowrap}
+.mk::before{content:"";position:absolute;left:0;right:0;top:12%;bottom:4%;background:var(--amber);z-index:-1;border-radius:4px}
+h1,h2{isolation:isolate}
+p.sub{color:#4a4a48;font-size:18px;margin:0 0 22px;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--amber);color:var(--ink);text-decoration:none;font-weight:700;border-radius:999px;padding:17px 30px;font-size:18px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(255,197,61,.45)}
+.btn.dk{background:var(--ink);color:var(--paper)}
+.sm{padding:10px 18px;font-size:15px}
+.hero{padding:56px 0 40px}
+.hg{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}.hg>*{min-width:0}
+.hget{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:0 0 26px;padding:0;list-style:none;max-width:520px}
+.hget li{font-weight:600;font-size:15.5px;display:flex;gap:8px;align-items:center}
+.hget li::before{content:"\2713";background:var(--ink);color:var(--amber);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.phones{position:relative;height:520px;width:100%}
+.phones img{position:absolute;border-radius:28px;box-shadow:0 30px 70px rgba(13,13,13,.22)}
+.phones .p1{width:230px;left:0;top:40px;transform:rotate(-6deg)}
+.phones .p2{width:250px;right:0;top:0;transform:rotate(4deg)}
+.phones .al{width:330px;left:30px;bottom:10px;border-radius:18px}
+sec,section{display:block;padding:64px 0;border-top:1px solid var(--hl)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px}
+.st{background:#fff;border:1px solid var(--hl);border-radius:22px;padding:14px;text-align:center}
+.st img{width:100%;border-radius:16px;display:block;margin-bottom:12px}
+.st b{display:block;font-size:16px;line-height:1.3}.st span{display:block;color:var(--slate);font-size:13.5px;margin-top:4px}
+.num{font-family:var(--mono);font-weight:700;color:var(--slate);font-size:12px}
+.dark{background:var(--ink);color:var(--paper);border:0}
+.dark .lbl{color:var(--soft)}
+.money{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.mc{background:#161616;border:1px solid var(--hd);border-radius:22px;padding:24px}
+.mc small{color:var(--soft);font-size:14px}.mc b{display:block;font-size:40px;letter-spacing:-.03em;color:var(--amber);margin-top:4px}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.it{background:#fff;border:1px solid var(--hl);border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.it i{font-style:normal;font-size:24px}.it b{display:block}.it span{color:var(--slate);font-size:14px}
+.addon{margin-top:18px;background:#FFF6D9;border:1px dashed #e0b23a;border-radius:18px;padding:16px 18px;font-size:15px}
+details{background:#fff;border:1px solid var(--hl);border-radius:16px;padding:16px 18px;margin-top:10px}
+summary{font-weight:700;cursor:pointer}
+details p{color:#4a4a48;margin:10px 0 0;font-size:15px}
+.cta{text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(13,13,13,.94);padding:10px 16px;display:none}
+.sticky .btn{width:100%}
+footer{background:var(--ink);color:var(--soft);padding:44px 0 90px;font-size:14px}
+footer a{color:var(--paper)}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{color:var(--paper);margin:0 0 10px;font-size:15px}
+.legal button{display:block;background:none;border:0;color:var(--paper);padding:3px 0;font:inherit;cursor:pointer;text-decoration:underline}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(13,13,13,.6);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal .bx{background:var(--paper);color:var(--ink);border-radius:26px;max-width:560px;width:100%;padding:34px;position:relative;max-height:85vh;overflow:auto}
+.modal .x{position:absolute;right:16px;top:14px;border:0;background:var(--hl);width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
+.modal h3{font-size:24px;margin:0 0 12px}.modal p{color:#4a4a48;font-size:15px;margin-top:8px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.hg{grid-template-columns:minmax(0,1fr)}.phones{height:440px;max-width:380px;margin:0 auto}.phones .p1{width:190px}.phones .p2{width:205px}.phones .al{width:290px;left:10px}
+.steps{grid-template-columns:1fr 1fr}.money,.inc,.fg{grid-template-columns:1fr}.sticky{display:block}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="w"><a href="/salon"><img src="/img/logo-light.png" alt="Mago Labs"></a><a class="btn sm" href="/salon/checkout">Get Access &rarr;</a></div></div>
+
+<header class="hero"><div class="w hg">
+  <div>
+    <span class="lbl">Salon Automation Kit</span>
+    <h1>1 salon owner = <span class="mk">Rs 15,000</span></h1>
+    <p class="sub">Ek WhatsApp system jo salon ke customers ko khud wapas bulata hai. Tum ise ek baar set karo, aur har salon ko becho: Rs 15,000 setup + Rs 3,000 monthly.</p>
+    <ul class="hget">
+      <li>5 ready n8n workflows</li><li>Koi coding nahi</li>
+      <li>Google Sheet template</li><li>5 WhatsApp templates</li>
+      <li>Step by step setup guide</li><li>Salon sales script</li>
+    </ul>
+    <a class="btn" href="/salon/checkout">Get Access, Rs 99 &rarr;</a>
+    <p style="color:var(--slate);font-size:14px;margin-top:10px">Ek baar ka payment. Kit email pe.</p>
+  </div>
+  <div class="phones" aria-hidden="true">
+    <img class="p1" src="/img/salon/form.jpg" alt="">
+    <img class="p2" src="/img/salon/welcome.jpg" alt="">
+    <img class="al" src="/img/salon/alert.jpg" alt="">
+  </div>
+</div></header>
+
+<section><div class="w">
+  <span class="lbl">Problem</span>
+  <h2>Customer ek baar aata hai,<br><span class="mk">phir wapas nahi aata.</span></h2>
+  <p class="sub">Har mahine sirf 10 customers wapas nahi aaye, Rs 1,500 ke treatment pe, toh salon ka Rs 15,000 ka loss. Har mahine. Ye system wahi customers wapas laata hai.</p>
+</div></section>
+
+<section id="how"><div class="w">
+  <span class="lbl">Kaise kaam karta hai</span>
+  <h2>5 automations, <span class="mk">sab apne aap.</span></h2>
+  <div class="steps">
+    <div class="st rv"><img src="/img/salon/qr.jpg" alt="QR poster at the counter" loading="lazy"><span class="num">01</span><b>QR form</b><span>Customer khud details bharta hai</span></div>
+    <div class="st rv"><img src="/img/salon/welcome.jpg" alt="WhatsApp thank-you message" loading="lazy"><span class="num">02</span><b>Thank-you</b><span>Guarantee date ke saath, turant</span></div>
+    <div class="st rv"><img src="/img/salon/reply.jpg" alt="Customer reply on WhatsApp" loading="lazy"><span class="num">03</span><b>Reminders + alert</b><span>Treatment ke hisaab se, poore saal</span></div>
+    <div class="st rv"><img src="/img/salon/bday.jpg" alt="Birthday gift offer" loading="lazy"><span class="num">04</span><b>Birthday offer</b><span>Saal mein ek baar, apne aap</span></div>
+    <div class="st rv"><img src="/img/salon/report.jpg" alt="9 PM owner report" loading="lazy"><span class="num">05</span><b>9 PM report</b><span>Owner ko roz ka hisaab</span></div>
+  </div>
+</div></section>
+
+<section class="dark"><div class="w">
+  <span class="lbl">Paisa</span>
+  <h2>Ek salon, pandrah hazaar.<br>Paanch salon, <span style="color:var(--amber)">pachattar hazaar.</span></h2>
+  <div class="money">
+    <div class="mc rv"><small>Setup fees, per salon (ek baar)</small><b>Rs 15,000</b></div>
+    <div class="mc rv"><small>Har mahine 5 salons close kiye</small><b>Rs 75,000</b></div>
+    <div class="mc rv"><small>Monthly fees, per salon (alag se)</small><b>Rs 3,000</b></div>
+  </div>
+  <p style="color:var(--soft);margin-top:18px;font-size:15px">Aur har salon se Rs 3,000 monthly recurring alag se: 5 salons = Rs 15,000 har mahine, har mahine badhta hua. Suggested pricing. Kamaai ki koi guarantee nahi: ye tumhare sales par depend karta hai.</p>
+</div></section>
+
+<section><div class="w">
+  <span class="lbl">Kit mein kya hai</span>
+  <h2>Sab ready. <span class="mk">Bas import karo.</span></h2>
+  <div class="inc">
+    <div class="it rv"><i>&#9881;&#65039;</i><div><b>5 n8n workflows</b><span>New customer, reminders + birthdays, replies, 9 PM report, template setup</span></div></div>
+    <div class="it rv"><i>&#128203;</i><div><b>Google Sheet template</b><span>Settings, Treatments, Customers, Log</span></div></div>
+    <div class="it rv"><i>&#128172;</i><div><b>5 WhatsApp templates</b><span>Ek click mein Meta ko approval ke liye</span></div></div>
+    <div class="it rv"><i>&#128214;</i><div><b>Setup guide (PDF)</b><span>Meta, n8n, Sheet, webhook, testing</span></div></div>
+    <div class="it rv"><i>&#127919;</i><div><b>Salon sales script</b><span>Pitch, demo, pricing, objections</span></div></div>
+    <div class="it rv"><i>&#9993;&#65039;</i><div><b>Email support</b><span>burhan@magolabs.in</span></div></div>
+  </div>
+  <div class="addon">&#127947;&#65039; <b>Gym Automation Kit bhi chahiye?</b> Checkout pe add karo, sirf <b>+Rs 49</b>.</div>
+</div></section>
+
+<section><div class="w" style="max-width:760px">
+  <span class="lbl">FAQ</span>
+  <h2>Sawaal</h2>
+  <details><summary>Setup mein kitna time lagta hai?</summary><p>Kit ke saath setup ka kaam lagbhag 15 minute. WhatsApp message templates Meta approve karta hai, usme kuch ghante se ek din lagta hai.</p></details>
+  <details><summary>Kya coding aani chahiye?</summary><p>Nahi. Workflows import karo, Sheet ID aur keys daalo, publish karo. Guide mein har step hai.</p></details>
+  <details><summary>Kya chahiye?</summary><p>n8n (n8n Cloud ya VPS pe), Meta WhatsApp Cloud API ka number, aur ek Google account. Laptop pe chalane se reminders band ho jaate hain jab laptop band ho.</p></details>
+  <details><summary>WhatsApp messages ka kharcha?</summary><p>Salon seedha Meta ko deta hai. Utility messages sasta, birthday offer (marketing) thoda zyada. Meta ka current pricing page check karo.</p></details>
+  <details><summary>Kit kaise milega?</summary><p>Payment ke baad email pe Google Drive link aata hai.</p></details>
+</div></section>
+
+<section class="cta"><div class="w">
+  <h2>Tumhara pehla salon <span class="mk">wait kar raha hai.</span></h2>
+  <a class="btn" href="/salon/checkout" style="margin-top:10px">Get Access, Rs 99 &rarr;</a>
+</div></section>
+
+<footer><div class="w">
+  <div class="fg">
+    <div><img src="/img/logo-dark.png" alt="Mago Labs" style="height:24px;width:auto"><p style="margin-top:16px;max-width:300px">Salon Automation Kit by Mago Labs. Ready workflows, setup guide aur sales script, taaki tum salons ko automation bech sako.</p></div>
+    <div><h4>Support</h4><p><a href="mailto:burhan@magolabs.in">burhan@magolabs.in</a><br>Mago Labs, Nanpura, Surat 395001, Gujarat</p></div>
+    <div class="legal"><h4>Legal</h4><button data-m="m-terms">Terms</button><button data-m="m-refund">Refund policy</button><button data-m="m-privacy">Privacy</button></div>
+  </div>
+  <p style="margin-top:30px">&copy; 2026 Mago Labs &middot; <a href="https://magolabs.in">magolabs.in</a></p>
+</div></footer>
+<div class="sticky"><a class="btn" href="/salon/checkout">Get Access Now &rarr;</a></div>
+
+<div class="modal" id="m-terms"><div class="bx"><button class="x" aria-label="Close">&times;</button><h3>Terms</h3><p>Salon Automation Kit ek digital product hai jo Mago Labs (Surat, Gujarat) bechta hai. Kharidne par tumhe kit apne aur apne clients ke liye use karne ki permission milti hai.</p><p>Files resell, share ya public upload karna mana hai. Meta, Google, n8n aur hosting ke rules, prices aur screens badal sakte hain.</p><p>Kamaai ki koi guarantee nahi. Kit ka price checkout pe, payment se pehle, saaf dikhaya jaata hai.</p></div></div>
+<div class="modal" id="m-refund"><div class="bx"><button class="x" aria-label="Close">&times;</button><h3>Refund policy</h3><p>Delivery ke baad refund nahi hota.</p><p>Payment ke 24 ghante mein kit na mile ya files na khulein, toh 7 din ke andar burhan@magolabs.in pe email karo. Kit dobara bhejenge, ya problem theek na ho toh poora refund.</p></div></div>
+<div class="modal" id="m-privacy"><div class="bx"><button class="x" aria-label="Close">&times;</button><h3>Privacy</h3><p>Naam, email aur phone sirf kit bhejne aur support ke liye use hote hain. Hum unhe bechte nahi.</p><p>Payment Cashfree pe hota hai. Hum tumhara card ya UPI detail kabhi nahi dekhte.</p></div></div>
+<script>
+(function(){
+  [].forEach.call(document.querySelectorAll('[data-m]'),function(b){b.addEventListener('click',function(){document.getElementById(b.dataset.m).classList.add('open')})});
+  [].forEach.call(document.querySelectorAll('.modal'),function(m){m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))m.classList.remove('open')})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')[].forEach.call(document.querySelectorAll('.modal.open'),function(m){m.classList.remove('open')})});
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});[].forEach.call(els,function(e){io.observe(e)})}
+  else [].forEach.call(els,function(e){e.classList.add('in')});
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
