@@ -129,7 +129,7 @@ a.back{color:var(--slate);font-size:14px;text-decoration:none}
 </div>
 <script>
 (function(){
-  var LEAD=''; // TODO: salon lead webhook (kept off so salon leads do not mix into the gym sheet)
+  var LEAD='https://automations.zoragrowth.com/webhook/salon-lead-7d3f91c2b8e4'; // saves to Salon Kit Leads sheet
   function $(id){ return document.getElementById(id); }
   function bad(id,b){ $('f_'+id).classList.toggle('bad',b); return !b; }
   function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
