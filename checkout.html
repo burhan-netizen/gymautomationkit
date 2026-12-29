@@ -56,6 +56,8 @@ input:focus{border-color:var(--ink)}
 .trust{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--slate);font-size:12.5px;margin-top:14px}
 .hello{background:none!important;padding:0!important}
 a.back{color:var(--slate);font-size:14px;text-decoration:none}
+.addon{display:flex;gap:12px;align-items:flex-start;background:#FFF6D9;border:1px dashed #e0b23a;border-radius:14px;padding:12px 14px;margin:14px 0 0;font-size:14.5px;cursor:pointer;font-weight:400}.addon input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#0D0D0D}.addon .as{color:#5f5f5f;font-size:13px}.addon .ap{margin-left:auto;white-space:nowrap}
+.all3 .solo{display:none!important}
 </style>
 </head>
 <body>
@@ -93,9 +95,11 @@ a.back{color:var(--slate);font-size:14px;text-decoration:none}
       <div class="item"><span><b>Bonus:</b> 100 Gyms lead tracker</span><span>&#10003;</span></div>
       <div class="item"><span>Free future updates + email support</span><span>&#10003;</span></div>
       <div class="item" style="border-bottom:0;color:var(--slate);font-size:13px"><span>29 cheezein. Mahino ki learning aur 100+ ghante ka kaam, tumhe ready milta hai. Ek baar ka payment.</span><span></span></div>
-      <div class="total"><span style="color:var(--slate)">Total</span><div><s style="color:var(--slate);font-size:16px;margin-right:8px">Rs 999</s><b id="now">Rs 99</b><span style="background:var(--amber);color:var(--ink);font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;margin-left:8px">90% OFF</span><span style="color:var(--slate);font-size:14px;margin-left:8px">ek baar ka payment</span></div></div>
-      <div style="background:var(--paper);border:1px solid var(--hl);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px">Ek gym se <b>Rs 15,000 tak</b>. Launch price <b>Rs 99</b>: sirf pehle 100 buyers ke liye. Uske baad Rs 999. Pehla gym hi <b>150 guna</b> wapas.</div>
-      <div class="timer" id="timer"><span id="tlabel"><b style="color:var(--amber);font-size:14px">FAST-ACTION BONUS</b><br>30 min mein pay karo: FREE Gym Owner Marketing Pack</span><b id="tleft">30:00</b></div>
+      <label class="addon" for="all3"><input type="checkbox" id="all3"><span><b>Teeno kits lo: Clinic + Salon Kit bhi</b><br><span class="as">Har kit mein apne workflows, setup guide, sales kit aur 4 bonus. Teeno kits sirf Rs 149 mein, alag se lo toh Rs 297.</span></span><b class="ap">+Rs 50</b></label>
+      <div class="note" id="nobonus" hidden>30 min wala Marketing Pack bonus sirf akeli Gym Kit ke order ke saath hai.</div>
+      <div class="total"><span style="color:var(--slate)" id="kname">Gym Kit</span><div><s class="solo" style="color:var(--slate);font-size:16px;margin-right:8px">Rs 999</s><b id="now">Rs 99</b><span class="solo" style="background:var(--amber);color:var(--ink);font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;margin-left:8px">90% OFF</span><span style="color:var(--slate);font-size:14px;margin-left:8px">ek baar ka payment</span></div></div>
+      <div class="solo" style="background:var(--paper);border:1px solid var(--hl);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px">Ek gym se <b>Rs 15,000 tak</b>. Launch price <b>Rs 99</b>: sirf pehle 100 buyers ke liye. Uske baad Rs 999. Pehla gym hi <b>150 guna</b> wapas.</div>
+      <div class="timer solo" id="timer"><span id="tlabel"><b style="color:var(--amber);font-size:14px">FAST-ACTION BONUS</b><br>30 min mein pay karo: FREE Gym Owner Marketing Pack</span><b id="tleft">30:00</b></div>
       <a class="btn" id="pay" href="https://payments.cashfree.com/forms/gym-kit-99">Pay <span id="paynow">Rs 99</span> securely &rarr;</a>
       <div class="note">Details dobara nahi bharni. Kit is email pe aayegi: <span id="em" style="color:var(--ink);font-weight:600"></span></div>
       <div class="trust"><span>&#128274; Secure by Cashfree</span><span>UPI, card, net banking</span><span>Kit 5 min mein email pe</span></div>
@@ -132,6 +136,11 @@ a.back{color:var(--slate);font-size:14px;text-decoration:none}
   });
   $('edit').addEventListener('click',function(e){ e.preventDefault(); $('s2').classList.add('hide'); $('s1').classList.remove('hide'); $('bar2').classList.remove('on'); $('stepname').textContent='STEP 1 OF 2'; });
 
+
+  // all 3 kits for Rs 149 (clinic + salon + gym)
+  function kits(){ var on=$('all3').checked, p=on?'Rs 149':'Rs 99'; $('s2').classList.toggle('all3',on); $('nobonus').hidden=!on;
+    $('pay').href='https://payments.cashfree.com/forms/'+(on?'all-kits-149':'gym-kit-99'); $('now').textContent=$('paynow').textContent=p; $('kname').textContent=on?'Teeno kits':'Gym Kit'; }
+  $('all3').addEventListener('change',kits); kits();
 
   // opens the Cashfree form already filled in, so nobody types their details twice
   $('pay').addEventListener('click',function(){
