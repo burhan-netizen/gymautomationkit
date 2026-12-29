@@ -462,19 +462,11 @@ details.grp[open] .ch{transform:rotate(45deg)}
   </div>
 </div></section>
 
-<section id="price"><div class="w" style="text-align:center">
-  <span class="lbl rv">Apni kit chuno</span>
-  <h2 class="rv" style="margin-top:14px">Ek lo, do lo,<br><span class="mk sw">ya teeno.</span></h2>
-  <div class="pick" style="text-align:left"><div class="kits" role="group" aria-label="Apni kit chuno"><label class="kit"><input type="checkbox" name="kit" value="clinic" checked><span class="tk" aria-hidden="true">&#10003;</span><span class="kt"><b>Clinic Kit</b><span>WhatsApp booking, reminder, doctor ki list</span><span>29 cheezein</span></span><span class="kp">Rs 99</span></label><label class="kit"><input type="checkbox" name="kit" value="salon"><span class="tk" aria-hidden="true">&#10003;</span><span class="kt"><b>Salon Kit</b><span>Treatment reminder, birthday offer, owner report</span><span>29 cheezein</span></span><span class="kp">Rs 99</span></label><label class="kit"><input type="checkbox" name="kit" value="gym"><span class="tk" aria-hidden="true">&#10003;</span><span class="kt"><b>Gym Kit</b><span>Fees reminder, payment link, auto renew</span><span>29 cheezein</span></span><span class="kp">Rs 99</span></label></div><button type="button" class="allk" id="allk"><span>Teeno kits lo<small>Alag alag Rs 297. Bundle mein Rs 148 ki bachat.</small></span><b>Rs 149</b></button><p class="khint" id="khint" role="status"></p>
-    <div class="ptot"><div aria-live="polite"><div class="pr" id="ptot">Rs 99</div><small>Ek baar ka payment</small></div><a class="btn" id="pgo" href="/clinic/checkout?kits=clinic">Ye kit lo <span class="ar">&rarr;</span></a></div>
-  </div>
-</div></section>
-
-<section style="padding-top:10px"><div class="w faq">
+<section><div class="w faq">
   <h2 class="rv" style="margin-bottom:24px">Sawaal</h2>
   <details><summary>Coding aani chahiye?</summary><p>Nahi. Workflows ready hain. Guide mein har click likha hai.</p></details>
   <details><summary>Setup mein kitna time?</summary><p>Demo page 5 minute mein chal jaata hai. Asli WhatsApp ke liye pehli baar aadha din rakho, Google aur Meta ke accounts banane mein time lagta hai. Templates Meta apne time pe approve karta hai.</p></details>
-  <details><summary>Kaunsi kit loon?</summary><p>Jis business se baat karna aasaan lage, wahi lo. 1 kit Rs 99, har extra kit +Rs 49, aur teeno sirf Rs 149. Har kit mein apne workflows, setup guide aur sales kit hain.</p></details>
+  <details><summary>Kaunsi kit loon?</summary><p>Jis business se baat karna aasaan lage, wahi lo. Salon aur Gym kit bhi checkout pe add kar sakte ho. Har kit mein apne workflows, setup guide aur sales kit hain.</p></details>
   <details><summary>Kit kaise milega?</summary><p>Access lete hi email pe Google Drive link aa jaata hai, saari files ke saath. Turant.</p></details>
   <details><summary>Aur kya kharcha lagega?</summary><p>Demo aur seekhna free. Clients ke liye ek VPS, lagbhag Rs 600 to 1,000 mahina, jo kai clinics share karte hain. WhatsApp template messages ka charge clinic seedha Meta ko deta hai.</p></details>
   <details><summary>Bot patient ko medical advice deta hai?</summary><p>Nahi. Bot sirf appointment leta hai. Bimari ke baare mein kuch nahi poochta, aur zaroorat ho toh reception ko alert bhejta hai.</p></details>
@@ -510,23 +502,8 @@ details.grp[open] .ch{transform:rotate(45deg)}
 </div></div>
 <script>
 (function(){
-  // kit picker: 1 kit Rs 99, each extra +Rs 49, all 3 Rs 149
-  var PRICE={0:0,1:99,2:148,3:149}, NAMES={clinic:'Clinic Kit',salon:'Salon Kit',gym:'Gym Kit'};
-  var boxes=[].slice.call(document.querySelectorAll('input[name=kit]'));
-  function chosen(){ return boxes.filter(function(b){return b.checked}).map(function(b){return b.value}); }
-  function tags(){ var c=chosen(); boxes.forEach(function(b){ b.closest('.kit').querySelector('.kp').textContent=(!c.length||c[0]===b.value)?'Rs 99':'+Rs 49'; }); }
-  function hint(n){ return n===0?'Kam se kam 1 kit chuno.':n===1?'Doosri kit jodo, sirf Rs 49 aur.':n===2?'Teesri kit jodo, sirf Rs 1 aur.':'Teeno kits sirf Rs 149 mein. Rs 148 bache.'; }
-  function upd(){ tags(); var c=chosen(), n=c.length, go=document.getElementById('pgo');
-    document.getElementById('ptot').textContent='Rs '+PRICE[n]; document.getElementById('khint').textContent=hint(n);
-    go.classList.toggle('off',!n); go.setAttribute('aria-disabled',!n); if(n){ go.href='/clinic/checkout?kits='+c.join(','); go.tabIndex=0; } else { go.removeAttribute('href'); }
-    [].forEach.call(document.querySelectorAll('a[href^="/clinic/checkout"]'),function(l){ if(l!==go) l.href='/clinic/checkout'+(n?'?kits='+c.join(','):''); });
-    go.firstChild.textContent=(n>1?n+' kits lo ':'Ye kit lo '); }
-  boxes.forEach(function(b){ b.addEventListener('change',upd); });
-  document.getElementById('allk').addEventListener('click',function(){ boxes.forEach(function(b){b.checked=true}); upd(); });
-  window.addEventListener('pageshow',upd); upd();
   var st=document.getElementById('sticky');
-  var pr=document.getElementById('price');
-  function sc(){ var r=pr.getBoundingClientRect(); st.classList.toggle('show', window.scrollY > 520 && !(r.top<innerHeight*.6 && r.bottom>innerHeight*.4)); }
+  function sc(){ st.classList.toggle('show', window.scrollY > 520); }
   window.addEventListener('scroll',sc,{passive:true}); sc();
   // growth bars: 5 clinics a month at Rs 3,000
   var bars=document.getElementById('bars'), html='';
