@@ -67,19 +67,9 @@ a.back{color:var(--slate);font-size:14px;text-decoration:none}
 .plan .rw b{white-space:nowrap}
 .plan .fp{color:var(--soft);font-size:12px;margin-top:10px}
 
-.kits{display:grid;gap:10px}
-.kit{position:relative;display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border:2px solid var(--hl);border-radius:18px;padding:14px 16px;margin:0;cursor:pointer;font-weight:400;text-align:left;transition:border-color .15s,background .15s}
-.kit input{position:absolute;opacity:0;width:1px;height:1px;margin:0;padding:0}
-.kit .tk{width:26px;height:26px;flex:none;border-radius:8px;border:2px solid #B9B6AE;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:transparent}
-.kit .kt{flex:1;min-width:0}.kit .kt b{display:block;font-size:17px;font-weight:700;line-height:1.3}.kit .kt span{display:block;color:#66645F;font-size:13.5px;line-height:1.45}
-.kit .kp{font-weight:700;white-space:nowrap}
-.kit:has(input:checked){border-color:var(--ink);background:#FFF6D9}
-.kit:has(input:checked) .tk{background:var(--ink);border-color:var(--ink);color:var(--amber)}
-.kit:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:3px}
-.allk{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:10px;background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:14px 16px;font:600 16px/1.35 Poppins,sans-serif;text-align:left;cursor:pointer}
-.allk small{display:block;font-weight:400;font-size:13px;color:var(--soft)}.allk b{color:var(--amber);font-size:20px;font-weight:800;white-space:nowrap}
-.allk:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-.khint{font-size:14px;min-height:22px;margin:12px 0 0;font-weight:600}
+.addon{display:flex;gap:12px;align-items:flex-start;background:#FFF6D9;border:1px dashed #e0b23a;border-radius:14px;padding:12px 14px;margin:14px 0 0;font-size:14.5px;cursor:pointer;font-weight:400}.addon input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#0D0D0D}
+.addon.hide{display:none}
+.addon input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .btn.off{opacity:.4}
 </style>
 </head>
@@ -122,11 +112,37 @@ a.back{color:var(--slate);font-size:14px;text-decoration:none}
       </div>
       <div class="fp">Example hai, guarantee nahi. Kamaai tumhari mehnat pe depend karti hai. Maan ke chala: jitne businesses se baat karoge, unme se aadhe close.</div>
     </div>
-    <h1 style="font-size:24px;margin:26px 0 14px">Ab apni <span>kit chuno</span></h1>
+    <p class="sub" style="margin:0 0 12px;color:var(--ink);font-weight:600">Ye sab shuru karne ke liye jo chahiye, sab is kit mein hai:</p>
     <div class="card">
-      <div class="kits" role="group" aria-label="Apni kit chuno"><label class="kit"><input type="checkbox" name="kit" value="clinic" checked><span class="tk" aria-hidden="true">&#10003;</span><span class="kt"><b>Clinic Kit</b><span>WhatsApp booking, reminder, doctor ki list</span><span>29 cheezein</span></span><span class="kp">Rs 99</span></label><label class="kit"><input type="checkbox" name="kit" value="salon"><span class="tk" aria-hidden="true">&#10003;</span><span class="kt"><b>Salon Kit</b><span>Treatment reminder, birthday offer, owner report</span><span>29 cheezein</span></span><span class="kp">Rs 99</span></label><label class="kit"><input type="checkbox" name="kit" value="gym"><span class="tk" aria-hidden="true">&#10003;</span><span class="kt"><b>Gym Kit</b><span>Fees reminder, payment link, auto renew</span><span>29 cheezein</span></span><span class="kp">Rs 99</span></label></div><button type="button" class="allk" id="allk"><span>Teeno kits lo<small>Alag alag Rs 297. Bundle mein Rs 148 ki bachat.</small></span><b>Rs 149</b></button><p class="khint" id="khint" role="status"></p>
-      <div class="item" style="margin-top:14px"><span>Har kit mein: workflows, templates, setup guide, sales kit, 4 bonus, email support</span><span>&#10003;</span></div>
+      <div class="inkit" data-k="clinic">
+        <div class="item"><span>&#9881;&#65039; System: 9 (booking bot, reminder, doctor ki list, Customiser)</span><span>&#10003;</span></div>
+        <div class="item"><span>&#128203; Templates: 3 (Sheet, form, WhatsApp texts)</span><span>&#10003;</span></div>
+        <div class="item"><span>&#128214; Seekho: setup guide with screenshots + setup video</span><span>&#10003;</span></div>
+        <div class="item"><span>&#128176; Becho: sales kit, 12 pages</span><span>&#10003;</span></div>
+        <div class="item"><span>&#127873; 4 bonus: Loss Calculator, Proposal, QR poster, 100 Clinics tracker</span><span>&#10003;</span></div>
+        <div class="item"><span>&#129309; Free updates + email support</span><span>&#10003;</span></div>
+      </div>
+      <div class="inkit hide" data-k="salon">
+        <div class="item"><span>&#9881;&#65039; System: 9 (workflows, QR form, Customiser)</span><span>&#10003;</span></div>
+        <div class="item"><span>&#128203; Templates: 3 (Sheet, form, WhatsApp texts)</span><span>&#10003;</span></div>
+        <div class="item"><span>&#128214; Seekho: setup guide with screenshots</span><span>&#10003;</span></div>
+        <div class="item"><span>&#128176; Becho: sales kit, 12 pages</span><span>&#10003;</span></div>
+        <div class="item"><span>&#127873; 4 bonus: Loss Calculator, Proposal, QR poster, 100 Salons tracker</span><span>&#10003;</span></div>
+        <div class="item"><span>&#129309; Free updates + email support</span><span>&#10003;</span></div>
+      </div>
+      <div class="inkit hide" data-k="gym">
+        <div class="item"><span>&#9881;&#65039; 8 ready workflows + Customiser</span><span>&#10003;</span></div>
+        <div class="item"><span>&#128203; Sheet, form aur 5 WhatsApp templates</span><span>&#10003;</span></div>
+        <div class="item"><span>&#128214; Setup guide (13 pages) + explainer video</span><span>&#10003;</span></div>
+        <div class="item"><span>&#128176; Sales kit: pricing, demo, scripts, objections</span><span>&#10003;</span></div>
+        <div class="item"><span>&#127873; 4 bonus: Loss Calculator, Proposal, QR poster, 100 Gyms tracker</span><span>&#10003;</span></div>
+        <div class="item"><span>&#129309; Free updates + email support</span><span>&#10003;</span></div>
+      </div>
       <div class="total"><span style="color:var(--slate)" id="kname">Clinic Kit</span><div aria-live="polite"><b id="now">Rs 99</b><span style="color:var(--slate);font-size:14px;margin-left:8px">ek baar ka payment</span></div></div>
+      <label class="addon hide"><input type="checkbox" name="kit" value="clinic" checked><span><b>Chaho to: Clinic Automation Kit bhi add karo</b><br><span style="color:var(--slate);font-size:13px">29 cheezein: booking bot, reminder, setup guide, sales kit, 4 bonus</span></span><b class="kp" style="margin-left:auto;white-space:nowrap">+Rs 49</b></label>
+      <label class="addon"><input type="checkbox" name="kit" value="salon"><span><b>Chaho to: Salon Automation Kit bhi add karo</b><br><span style="color:var(--slate);font-size:13px">29 cheezein: workflows, setup guide, sales kit, 4 bonus</span></span><b class="kp" style="margin-left:auto;white-space:nowrap">+Rs 49</b></label>
+      <label class="addon"><input type="checkbox" name="kit" value="gym"><span><b>Chaho to: Gym Automation Kit bhi add karo</b><br><span style="color:var(--slate);font-size:13px">29 cheezein: 8 workflows, setup guide, explainer video, sales kit, 4 bonus</span></span><b class="kp" style="margin-left:auto;white-space:nowrap">+Rs 49</b></label>
+      <div style="background:var(--paper);border:1px solid var(--hl);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px">Tumhare plan ka pehla client hi Rs 15,000. Kit ka <span id="bk">Rs 99</span>, <b><span id="bx">150</span> guna wapas</b>.</div>
       <div class="timer" id="timer"><span id="tlabel"><b style="color:var(--amber);font-size:14px">FAST-ACTION BONUS</b><br>15 min mein pay karo: FREE Clinic Owner Marketing Pack</span><b id="tleft">15:00</b></div>
       <a class="btn" id="pay" href="#">Pay <span id="paynow">Rs 99</span> securely &rarr;</a>
       <div class="note" id="payerr" role="alert" hidden style="color:#b3261e;font-weight:600">Payment abhi chalu nahi hai. Email karo: burhan@magolabs.in</div>
@@ -189,20 +205,22 @@ a.back{color:var(--slate);font-size:14px;text-decoration:none}
   $('edit').addEventListener('click',function(e){ e.preventDefault(); $('s2').classList.add('hide'); $('s1').classList.remove('hide'); $('bar2').classList.remove('on'); $('stepname').textContent='STEP 1 OF 2'; });
 
 
-  // kit picker: 1 kit Rs 99, each extra +Rs 49, all 3 Rs 149
+  // main kit Rs 99, one more +Rs 49, all 3 Rs 149
   var PRICE={0:0,1:99,2:148,3:149}, NAMES={clinic:'Clinic Kit',salon:'Salon Kit',gym:'Gym Kit'};
   var boxes=[].slice.call(document.querySelectorAll('input[name=kit]'));
   function chosen(){ return boxes.filter(function(b){return b.checked}).map(function(b){return b.value}); }
-  function tags(){ var c=chosen(); boxes.forEach(function(b){ b.closest('.kit').querySelector('.kp').textContent=(!c.length||c[0]===b.value)?'Rs 99':'+Rs 49'; }); }
-  function hint(n){ return n===0?'Kam se kam 1 kit chuno.':n===1?'Doosri kit jodo, sirf Rs 49 aur.':n===2?'Teesri kit jodo, sirf Rs 1 aur.':'Teeno kits sirf Rs 149 mein. Rs 148 bache.'; }
-  function upd(){ tags(); var c=chosen(), n=c.length, link=PAY[c.join(',')]||'';
-    $('now').textContent=$('paynow').textContent='Rs '+PRICE[n]; $('khint').textContent=hint(n);
-    $('kname').textContent=n===3?'Teeno kits':c.map(function(k){return NAMES[k]}).join(' + ')||'Koi kit nahi';
+  function upd(){ var c=chosen(), n=c.length, link=PAY[c.join(',')]||'', extra=0;
+    boxes.forEach(function(b){ if(b.value===base) return; if(b.checked) extra++; b.closest('.addon').querySelector('.kp').textContent=(b.checked?extra===2:n===2)?'+Rs 1':'+Rs 49'; });
+    $('now').textContent=$('paynow').textContent=$('bk').textContent='Rs '+PRICE[n]; $('bx').textContent=n>1?100:150;
+    $('kname').textContent=n===3?'Teeno kits':c.map(function(k){return NAMES[k]}).join(' + ');
     $('pay').classList.toggle('off',!n); $('timer').style.display=c.indexOf('clinic')>=0?'':'none'; $('pay').href=link||'#'; $('payerr').hidden=true; store('cak_kits',c.join(',')); }
-  var want=(new URLSearchParams(location.search).get('kits')||read('cak_kits')||'').split(',').filter(function(k){return NAMES[k]});
-  if(want.length) boxes.forEach(function(b){ b.checked=want.indexOf(b.value)>=0; });
+  // the kit picked on the sales page is the main one here (Clinic unless it was left out); the others are add-ons
+  var ask=new URLSearchParams(location.search).get('kits'), ok=function(k){return NAMES[k]};
+  var want=(ask||'').split(',').filter(ok); if(!want.length) want=['clinic'].concat((read('cak_kits')||'').split(',').filter(ok));
+  var base=['clinic','salon','gym'].filter(function(k){return want.indexOf(k)>=0})[0];
+  boxes.forEach(function(b){ b.checked=want.indexOf(b.value)>=0; b.closest('.addon').classList.toggle('hide',b.value===base); });
+  [].forEach.call(document.querySelectorAll('.inkit'),function(d){ d.classList.toggle('hide',d.getAttribute('data-k')!==base); });
   boxes.forEach(function(b){ b.addEventListener('change',upd); });
-  $('allk').addEventListener('click',function(){ boxes.forEach(function(b){b.checked=true}); upd(); });
   upd();
   $('pay').addEventListener('click',function(e){ var c=chosen();
     if(!c.length){ e.preventDefault(); return; }
