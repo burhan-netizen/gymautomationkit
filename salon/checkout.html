@@ -116,9 +116,9 @@ a.back{color:var(--slate);font-size:14px;text-decoration:none}
       <div class="item"><span>&#128176; Becho: sales kit, 12 pages</span><span>&#10003;</span></div>
       <div class="item"><span>&#127873; 4 bonus: Loss Calculator, Proposal, QR poster, 100 Salons tracker</span><span>&#10003;</span></div>
       <div class="item"><span>&#129309; Free updates + email support</span><span>&#10003;</span></div>
-      <div class="total"><span style="color:var(--slate)">Salon Kit</span><div><b id="now">Rs 99</b><span style="color:var(--slate);font-size:14px;margin-left:8px">ek baar ka payment</span></div></div>
+      <div class="total"><span style="color:var(--slate)" id="kname">Salon Kit</span><div><b id="now">Rs 99</b><span style="color:var(--slate);font-size:14px;margin-left:8px">ek baar ka payment</span></div></div>
       <label class="addon" for="gym"><input type="checkbox" id="gym"><span><b>Chaho to: Gym Automation Kit bhi add karo</b><br><span style="color:var(--slate);font-size:13px">29 cheezein: 8 workflows, setup guide, explainer video, sales kit, 4 bonus</span></span><b style="margin-left:auto;white-space:nowrap">+Rs 49</b></label>
-      <div style="background:var(--paper);border:1px solid var(--hl);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px">Tumhare plan ka pehla salon hi Rs 15,000. Kit ka Rs 99, <b>150 guna wapas</b>.</div>
+      <div style="background:var(--paper);border:1px solid var(--hl);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px">Tumhare plan ka pehla salon hi Rs 15,000. Kit ka <span id="bk">Rs 99</span>, <b><span id="bx">150</span> guna wapas</b>.</div>
       <div class="timer" id="timer"><span id="tlabel"><b style="color:var(--amber);font-size:14px">FAST-ACTION BONUS</b><br>15 min mein pay karo: FREE Salon Owner Marketing Pack</span><b id="tleft">15:00</b></div>
       <a class="btn" id="pay" href="https://payments.cashfree.com/forms/salon-kit-99">Pay <span id="paynow">Rs 99</span> securely &rarr;</a>
       <div class="note">Details dobara nahi bharni. Kit is email pe aayegi: <span id="em" style="color:var(--ink);font-weight:600"></span></div>
@@ -177,7 +177,8 @@ a.back{color:var(--slate);font-size:14px;text-decoration:none}
   });
 
   var F1='https://payments.cashfree.com/forms/salon-kit-99', F2='https://payments.cashfree.com/forms/salon-gym-148';
-  $('gym').addEventListener('change',function(){ var on=this.checked; $('pay').href=on?F2:F1; $('paynow').textContent=on?'Rs 148':'Rs 99'; });
+  function upd(){ var on=$('gym').checked; $('pay').href=on?F2:F1; $('now').textContent=$('paynow').textContent=$('bk').textContent=on?'Rs 148':'Rs 99'; $('bx').textContent=on?100:150; $('kname').textContent=on?'Salon Kit + Gym Kit':'Salon Kit'; }
+  $('gym').addEventListener('change',upd); upd();
 
   // real fast-action bonus: n8n checks the time too and adds the pack to the kit email
   var KEY='sak_offer_start', MS=15*60*1000, started=false;
