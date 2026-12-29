@@ -127,6 +127,7 @@ a.back{color:var(--slate);font-size:14px;text-decoration:none}
       <div class="kits" role="group" aria-label="Apni kit chuno"><label class="kit"><input type="checkbox" name="kit" value="clinic" checked><span class="tk" aria-hidden="true">&#10003;</span><span class="kt"><b>Clinic Kit</b><span>WhatsApp booking, reminder, doctor ki list</span><span>29 cheezein</span></span><span class="kp">Rs 99</span></label><label class="kit"><input type="checkbox" name="kit" value="salon"><span class="tk" aria-hidden="true">&#10003;</span><span class="kt"><b>Salon Kit</b><span>Treatment reminder, birthday offer, owner report</span><span>29 cheezein</span></span><span class="kp">Rs 99</span></label><label class="kit"><input type="checkbox" name="kit" value="gym"><span class="tk" aria-hidden="true">&#10003;</span><span class="kt"><b>Gym Kit</b><span>Fees reminder, payment link, auto renew</span><span>29 cheezein</span></span><span class="kp">Rs 99</span></label></div><button type="button" class="allk" id="allk"><span>Teeno kits lo<small>Alag alag Rs 297. Bundle mein Rs 148 ki bachat.</small></span><b>Rs 149</b></button><p class="khint" id="khint" role="status"></p>
       <div class="item" style="margin-top:14px"><span>Har kit mein: workflows, templates, setup guide, sales kit, 4 bonus, email support</span><span>&#10003;</span></div>
       <div class="total"><span style="color:var(--slate)" id="kname">Clinic Kit</span><div aria-live="polite"><b id="now">Rs 99</b><span style="color:var(--slate);font-size:14px;margin-left:8px">ek baar ka payment</span></div></div>
+      <div class="timer" id="timer"><span id="tlabel"><b style="color:var(--amber);font-size:14px">FAST-ACTION BONUS</b><br>15 min mein pay karo: FREE Clinic Owner Marketing Pack</span><b id="tleft">15:00</b></div>
       <a class="btn" id="pay" href="#">Pay <span id="paynow">Rs 99</span> securely &rarr;</a>
       <div class="note" id="payerr" role="alert" hidden style="color:#b3261e;font-weight:600">Payment abhi chalu nahi hai. Email karo: burhan@magolabs.in</div>
       <div class="note">Details dobara nahi bharni. Kit is email pe aayegi: <span id="em" style="color:var(--ink);font-weight:600"></span></div>
@@ -183,7 +184,7 @@ a.back{color:var(--slate);font-size:14px;text-decoration:none}
     $('em').textContent=email;
     $('s1').classList.add('hide'); $('s2').classList.remove('hide');
     $('bar2').classList.add('on'); $('stepname').textContent='STEP 2 OF 2';
-    window.scrollTo(0,0); showPlan();
+    window.scrollTo(0,0); showPlan(); startTimer();
   });
   $('edit').addEventListener('click',function(e){ e.preventDefault(); $('s2').classList.add('hide'); $('s1').classList.remove('hide'); $('bar2').classList.remove('on'); $('stepname').textContent='STEP 1 OF 2'; });
 
@@ -197,7 +198,7 @@ a.back{color:var(--slate);font-size:14px;text-decoration:none}
   function upd(){ tags(); var c=chosen(), n=c.length, link=PAY[c.join(',')]||'';
     $('now').textContent=$('paynow').textContent='Rs '+PRICE[n]; $('khint').textContent=hint(n);
     $('kname').textContent=n===3?'Teeno kits':c.map(function(k){return NAMES[k]}).join(' + ')||'Koi kit nahi';
-    $('pay').classList.toggle('off',!n); $('pay').href=link||'#'; $('payerr').hidden=true; store('cak_kits',c.join(',')); }
+    $('pay').classList.toggle('off',!n); $('timer').style.display=c.indexOf('clinic')>=0?'':'none'; $('pay').href=link||'#'; $('payerr').hidden=true; store('cak_kits',c.join(',')); }
   var want=(new URLSearchParams(location.search).get('kits')||read('cak_kits')||'').split(',').filter(function(k){return NAMES[k]});
   if(want.length) boxes.forEach(function(b){ b.checked=want.indexOf(b.value)>=0; });
   boxes.forEach(function(b){ b.addEventListener('change',upd); });
@@ -210,6 +211,20 @@ a.back{color:var(--slate);font-size:14px;text-decoration:none}
     var q=[['Phone Number',read('cak_wa')],['Email ID',read('cak_email')],['Name',read('cak_name')]].filter(function(x){return x[1]}).map(function(x){return encodeURIComponent(x[0])+'='+encodeURIComponent(x[1])}).join('&');
     this.href=PAY[c.join(',')]+(q?'?'+q:'');
     send({step:'pay', kits:c.join(','), amount:PRICE[c.length]}); });
+
+  // real fast-action bonus: n8n checks the time too and adds the pack to the kit email
+  var KEY='cak_offer_start', MS=15*60*1000, started=false;
+  function startTimer(){
+    if(started) return; started=true;
+    var start=Number(read(KEY)); if(!start){ start=Date.now(); store(KEY,String(start)); }
+    (function tick(){
+      var left=start+MS-Date.now();
+      if(left<=0){ $('tlabel').innerHTML='Fast-action bonus ka time khatam. Kit ka price abhi bhi wahi hai.'; $('tleft').style.display='none'; return; }
+      var m=Math.floor(left/60000), s=Math.floor(left%60000/1000);
+      $('tleft').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+      setTimeout(tick,1000);
+    })();
+  }
 })();
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
