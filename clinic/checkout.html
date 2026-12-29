@@ -129,7 +129,7 @@ a.back{color:var(--slate);font-size:14px;text-decoration:none}
       <div class="total"><span style="color:var(--slate)" id="kname">Clinic Kit</span><div aria-live="polite"><b id="now">Rs 99</b><span style="color:var(--slate);font-size:14px;margin-left:8px">ek baar ka payment</span></div></div>
       <a class="btn" id="pay" href="#">Pay <span id="paynow">Rs 99</span> securely &rarr;</a>
       <div class="note" id="payerr" role="alert" hidden style="color:#b3261e;font-weight:600">Payment abhi chalu nahi hai. Email karo: burhan@magolabs.in</div>
-      <div class="note">Payment page pe <b style="color:var(--ink)">wahi email</b> daalna: <span id="em" style="color:var(--ink);font-weight:600"></span></div>
+      <div class="note">Details dobara nahi bharni. Kit is email pe aayegi: <span id="em" style="color:var(--ink);font-weight:600"></span></div>
       <div class="trust"><span>&#128274; Secure by Cashfree</span><span>UPI, card, net banking</span><span>Kit email pe</span></div>
     </div>
     <p style="text-align:center;margin-top:16px"><a class="back" href="#" id="edit">&larr; Details badlo</a></p>
@@ -206,6 +206,9 @@ a.back{color:var(--slate);font-size:14px;text-decoration:none}
   $('pay').addEventListener('click',function(e){ var c=chosen();
     if(!c.length){ e.preventDefault(); return; }
     if(!PAY[c.join(',')]){ e.preventDefault(); $('payerr').hidden=false; return; }
+    // opens the Cashfree form already filled in, so nobody types their details twice
+    var q=[['Phone Number',read('cak_wa')],['Email ID',read('cak_email')],['Name',read('cak_name')]].filter(function(x){return x[1]}).map(function(x){return encodeURIComponent(x[0])+'='+encodeURIComponent(x[1])}).join('&');
+    this.href=PAY[c.join(',')]+(q?'?'+q:'');
     send({step:'pay', kits:c.join(','), amount:PRICE[c.length]}); });
 })();
 </script>
